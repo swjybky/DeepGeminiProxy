@@ -28,6 +28,7 @@ import {
     RefreshCw,
     Trash2,
     Download,
+    Copy,
     Fingerprint,
     Info,
     Lock,
@@ -83,6 +84,7 @@ interface AccountTableProps {
     onViewDevice: (accountId: string) => void;
     onViewDetails: (accountId: string) => void;
     onExport: (accountId: string) => void;
+    onCopyLoginJson: (accountId: string) => void;
     onDelete: (accountId: string) => void;
     onToggleProxy: (accountId: string) => void;
     onWarmup?: (accountId: string) => void;
@@ -107,6 +109,7 @@ interface SortableRowProps {
     onViewDevice: () => void;
     onViewDetails: () => void;
     onExport: () => void;
+    onCopyLoginJson: () => void;
     onDelete: () => void;
     onToggleProxy: () => void;
     onWarmup?: () => void;
@@ -128,6 +131,7 @@ interface AccountRowContentProps {
     onViewDevice: () => void;
     onViewDetails: () => void;
     onExport: () => void;
+    onCopyLoginJson: () => void;
     onDelete: () => void;
     onToggleProxy: () => void;
     onWarmup?: () => void;
@@ -207,6 +211,7 @@ function SortableAccountRow({
     onViewDevice,
     onViewDetails,
     onExport,
+    onCopyLoginJson,
     onDelete,
     onToggleProxy,
     onWarmup,
@@ -284,6 +289,7 @@ function SortableAccountRow({
                 onViewDevice={onViewDevice}
                 onViewDetails={onViewDetails}
                 onExport={onExport}
+                onCopyLoginJson={onCopyLoginJson}
                 onDelete={onDelete}
                 onToggleProxy={onToggleProxy}
                 onWarmup={onWarmup}
@@ -311,6 +317,7 @@ function AccountRowContent({
     onViewDevice,
     onViewDetails,
     onExport,
+    onCopyLoginJson,
     onDelete,
     onToggleProxy,
     onWarmup,
@@ -711,6 +718,15 @@ function AccountRowContent({
                         <Download className="w-3.5 h-3.5" />
                     </button>
                     <button
+                        type="button"
+                        className="p-1.5 text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 rounded-lg transition-all"
+                        onClick={(e) => { e.stopPropagation(); onCopyLoginJson(); }}
+                        title={t('accounts.copy_login_json')}
+                        aria-label={t('accounts.copy_login_json')}
+                    >
+                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                    <button
                         className={cn(
                             "p-1.5 rounded-lg transition-all",
                             account.proxy_disabled
@@ -766,6 +782,7 @@ function AccountTable({
     onViewDevice,
     onViewDetails,
     onExport,
+    onCopyLoginJson,
     onDelete,
     onToggleProxy,
     onReorder,
@@ -956,6 +973,7 @@ function AccountTable({
                                     onViewDevice={() => onViewDevice(account.id)}
                                     onViewDetails={() => onViewDetails(account.id)}
                                     onExport={() => onExport(account.id)}
+                                    onCopyLoginJson={() => onCopyLoginJson(account.id)}
                                     onDelete={() => onDelete(account.id)}
                                     onToggleProxy={() => onToggleProxy(account.id)}
                                     onWarmup={onWarmup ? () => onWarmup(account.id) : undefined}
@@ -1001,6 +1019,7 @@ function AccountTable({
                                         onViewDevice={() => { }}
                                         onViewDetails={() => { }}
                                         onExport={() => { }}
+                                        onCopyLoginJson={() => { }}
                                         onDelete={() => { }}
                                         onToggleProxy={() => { }}
                                         isDisabled={Boolean(activeAccount.disabled)}

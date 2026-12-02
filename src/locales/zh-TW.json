@@ -514,6 +514,7 @@
         "import_success": "Successfully imported {{count}} accounts",
         "import_partial": "Import completed: {{success}} succeeded, {{fail}} failed",
         "import_fail": "Import failed: {{error}}",
+        "copy_login_json": "複製登入 JSON（含 RT）",
         "import_invalid_format": "Invalid JSON format, please ensure the file contains email and refresh_token fields",
         "copy_validation_url": "Copy Verification Link",
         "validation_url_copied": "Verification link copied to clipboard",

@@ -293,6 +293,7 @@
         "import_success": "Successfully imported {{count}} accounts",
         "import_partial": "Import completed: {{success}} succeeded, {{fail}} failed",
         "import_fail": "Import failed: {{error}}",
+        "copy_login_json": "Copy sign-in JSON (with refresh token)",
         "import_invalid_format": "Invalid JSON format, please ensure the file contains email and refresh_token fields",
         "delete_selected": "Delete ({{count}})",
         "current": "Current",

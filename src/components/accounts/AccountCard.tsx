@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRightLeft, RefreshCw, Trash2, Download, Info, Lock, Ban, Diamond, Gem, Circle, ToggleLeft, ToggleRight, Fingerprint, Sparkles, Tag, X, Check, Clock, Repeat2, Terminal } from 'lucide-react';
+import { ArrowRightLeft, RefreshCw, Trash2, Download, Copy, Info, Lock, Ban, Diamond, Gem, Circle, ToggleLeft, ToggleRight, Fingerprint, Sparkles, Tag, X, Check, Clock, Repeat2, Terminal } from 'lucide-react';
 import { Account, ActiveClientsStatus, getAccountTier, hasAccountArgonCapability, getActiveClientAccountIds } from '../../types/account';
 import { cn } from '../../utils/cn';
 import { useTranslation } from 'react-i18next';
@@ -29,6 +29,7 @@ interface AccountCardProps {
     onViewDevice: () => void;
     onViewDetails: () => void;
     onExport: () => void;
+    onCopyLoginJson: () => void;
     onDelete: () => void;
     onToggleProxy: () => void;
     onWarmup?: () => void;
@@ -36,7 +37,7 @@ interface AccountCardProps {
     onViewError: () => void;
 }
 
-function AccountCard({ account, selected, onSelect, isCurrent: propIsCurrent, activeClients, isRefreshing, isSwitching = false, onSwitch, onActivate, onRefresh, onViewDetails, onExport, onDelete, onToggleProxy, onViewDevice, onWarmup, onUpdateLabel, onViewError }: AccountCardProps) {
+function AccountCard({ account, selected, onSelect, isCurrent: propIsCurrent, activeClients, isRefreshing, isSwitching = false, onSwitch, onActivate, onRefresh, onViewDetails, onExport, onCopyLoginJson, onDelete, onToggleProxy, onViewDevice, onWarmup, onUpdateLabel, onViewError }: AccountCardProps) {
     const { t } = useTranslation();
     const { config } = useConfigStore();
     const isDisabled = Boolean(account.disabled);
@@ -439,6 +440,15 @@ function AccountCard({ account, selected, onSelect, isCurrent: propIsCurrent, ac
                         title={t('common.export')}
                     >
                         <Download className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                        type="button"
+                        className="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all"
+                        onClick={(e) => { e.stopPropagation(); onCopyLoginJson(); }}
+                        title={t('accounts.copy_login_json')}
+                        aria-label={t('accounts.copy_login_json')}
+                    >
+                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                     <button
                         className={cn(

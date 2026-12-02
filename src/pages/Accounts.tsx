@@ -27,6 +27,7 @@ import { exportAccounts } from "../services/accountService";
 import { useAccountStore } from "../stores/useAccountStore";
 import { useConfigStore } from "../stores/useConfigStore";
 import { Account, AntigravityClient, getAccountTier, getActiveClientAccountIds, ImportAccountEntry } from "../types/account";
+import { copyToClipboard } from "../utils/clipboard";
 import { cn } from "../utils/cn";
 import { isTauri } from "../utils/env";
 import { request as invoke } from "../utils/request";
@@ -737,6 +738,33 @@ function Accounts() {
     }
   };
 
+  const handleCopyLoginJson = async (accountId: string) => {
+    const content = exportAccounts([accountId]).then(({ accounts: exported }) => {
+      if (exported.length !== 1 || !exported[0].refresh_token) {
+        throw new Error("Account login data is unavailable");
+      }
+      return JSON.stringify(exported, null, 2);
+    });
+
+    try {
+      let copied = false;
+      if (navigator.clipboard?.write && typeof ClipboardItem === "function") {
+        try {
+          // WebKit requires the clipboard write to start during the click.
+          const text = content.then((json) => new Blob([json], { type: "text/plain" }));
+          await Promise.all([text, navigator.clipboard.write([new ClipboardItem({ "text/plain": text })])]);
+          copied = true;
+        } catch {
+          // Use the existing clipboard fallback when async clipboard writes are unavailable.
+        }
+      }
+      if (!copied) copied = await copyToClipboard(await content);
+      showToast(t(copied ? "common.copied" : "common.copy_failed"), copied ? "success" : "error");
+    } catch {
+      showToast(t("common.copy_failed"), "error");
+    }
+  };
+
   const parseImportEntries = (content: string): ImportAccountEntry[] => {
     let raw: any;
     try {
@@ -1274,6 +1302,7 @@ function Accounts() {
                 onViewDevice={handleViewDevice}
                 onViewDetails={handleViewDetails}
                 onExport={handleExportOne}
+                onCopyLoginJson={handleCopyLoginJson}
                 onDelete={handleDelete}
                 onToggleProxy={(id) =>
                   handleToggleProxy(
@@ -1305,6 +1334,7 @@ function Accounts() {
               onViewDevice={handleViewDevice}
               onViewDetails={handleViewDetails}
               onExport={handleExportOne}
+              onCopyLoginJson={handleCopyLoginJson}
               onDelete={handleDelete}
               onToggleProxy={(id) =>
                 handleToggleProxy(

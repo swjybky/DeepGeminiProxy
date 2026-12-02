@@ -291,6 +291,7 @@
         "import_success": "成功导入 {{count}} 个账号",
         "import_partial": "导入完成: {{success}} 个成功, {{fail}} 个失败",
         "import_fail": "导入失败: {{error}}",
+        "copy_login_json": "复制登录 JSON（含 RT）",
         "import_invalid_format": "无效的 JSON 格式，请确保文件包含 email 和 refresh_token 字段",
         "delete_selected": "删除 ({{count}})",
         "current": "当前",
