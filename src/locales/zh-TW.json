@@ -508,6 +508,9 @@
             "batch_warmup_title": "批次手動預熱",
             "batch_warmup_msg": "確定要為選中的 {{count}} 個帳號立即觸發預熱嗎？"
         },
+        "deepwrite_login": "登入或切換 DeepWrite 帳號",
+        "deepwrite_login_hint": "用此帳號登入 DeepWrite，下次啟動 Antigravity CLI 時生效",
+        "deepwrite_login_current": "目前 Antigravity CLI 帳號，DeepWrite 下次啟動 CLI 時使用",
         "switch_to_agy": "Switch to Antigravity CLI (agy)",
         "drag_disabled_during_sort": "已啟用欄位排序，拖曳排序已暫停",
         "import_json": "Import",

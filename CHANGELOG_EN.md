@@ -3,6 +3,10 @@
 > Independent DeepGeminiProxy releases and inherited upstream history. Return to the project home at [README.md](README.md).
 
 *   **Version History**:
+    *   **v1.0.9 (2026-12-01)**:
+        -   Added a DeepWrite “D” button to desktop account rows and cards. It switches the local Antigravity CLI account used the next time DeepWrite launches the CLI.
+        -   Added an account action to copy sign-in JSON for import into other tools.
+
     *   **v1.0.8 (2026-11-28)**:
         -   Added a dashboard switch to pause manual quota refreshes, background quota queries, and warmup for Antigravity accounts while retaining cached quota data. Headless deployments can set `ABV_DISABLE_QUOTA_QUERY`.
         -   Added a dedicated `/deepwrite/v1` gateway endpoint with separate session identifiers and support for the Antigravity IDE request format.

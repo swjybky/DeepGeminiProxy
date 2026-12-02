@@ -1,5 +1,5 @@
 cask "antigravity-tools" do
-  version "1.0.8"
+  version "1.0.9"
   sha256 :no_check
 
   name "DeepGeminiProxy"

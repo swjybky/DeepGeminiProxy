@@ -5,6 +5,7 @@ import { Account, ActiveClientsStatus, getAccountTier, hasAccountArgonCapability
 import { cn } from '../../utils/cn';
 import { useTranslation } from 'react-i18next';
 import { AccountActivationButton, ActiveClientBadges } from './AccountActivation';
+import DeepWriteLoginButton from './DeepWriteLoginButton';
 import { useConfigStore } from '../../stores/useConfigStore';
 import { useAccountStore } from '../../stores/useAccountStore';
 import { GroupQuotaCard } from './GroupQuotaCard';
@@ -404,6 +405,12 @@ function AccountCard({ account, selected, onSelect, isCurrent: propIsCurrent, ac
                     >
                         <Terminal className={`w-3.5 h-3.5 ${isSwitching ? 'animate-spin' : ''}`} />
                     </button>
+                    <DeepWriteLoginButton
+                        active={activeClients?.agy_account_id === account.id}
+                        disabled={isDisabled}
+                        switching={isSwitching}
+                        onLogin={() => onSwitch('agy')}
+                    />
                     {onWarmup && (
                         <button
                             className={`p-1.5 rounded-lg transition-all ${(isRefreshing || isDisabled || !!config?.disable_quota_query) ? 'text-orange-600 bg-orange-50 dark:bg-orange-900/10 opacity-50 cursor-not-allowed' : 'text-gray-400 hover:text-orange-500 hover:bg-orange-50 dark:hover:bg-orange-900/30'}`}

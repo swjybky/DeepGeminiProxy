@@ -581,6 +581,9 @@
             "batch_warmup_title": "批量手动预热",
             "batch_warmup_msg": "确定要为选中的 {{count}} 个账号立即触发预热吗？"
         },
+        "deepwrite_login": "登录或切换 DeepWrite 账号",
+        "deepwrite_login_hint": "用此账号登录 DeepWrite，下次启动 Antigravity CLI 时生效",
+        "deepwrite_login_current": "当前 Antigravity CLI 账号，DeepWrite 下次启动 CLI 时使用",
         "switch_to_agy": "Switch to Antigravity CLI (agy)",
         "switch_next_short": "切下个",
         "project_id": "GCP Project ID",

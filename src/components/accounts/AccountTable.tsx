@@ -52,6 +52,7 @@ import {
 import { type Account, type ActiveClientsStatus, getAccountTier, hasAccountArgonCapability, getActiveClientAccountIds } from '../../types/account';
 import { useTranslation } from 'react-i18next';
 import { AccountActivationButton, ActiveClientBadges } from './AccountActivation';
+import DeepWriteLoginButton from './DeepWriteLoginButton';
 import { cn } from '../../utils/cn';
 
 import { useConfigStore } from '../../stores/useConfigStore';
@@ -684,6 +685,12 @@ function AccountRowContent({
                     >
                         <Terminal className={`w-3.5 h-3.5 ${isSwitching ? 'animate-spin' : ''}`} />
                     </button>
+                    <DeepWriteLoginButton
+                        active={activeClients?.agy_account_id === account.id}
+                        disabled={isDisabled}
+                        switching={isSwitching}
+                        onLogin={() => onSwitch('agy')}
+                    />
                     {onWarmup && (
                         <button
                             className={`p-1.5 text-gray-500 dark:text-gray-400 rounded-lg transition-all ${(isRefreshing || isDisabled || !!config?.disable_quota_query) ? 'bg-orange-50 dark:bg-orange-900/10 text-orange-600 dark:text-orange-400 opacity-50 cursor-not-allowed' : 'hover:text-orange-500 dark:hover:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-900/30'}`}

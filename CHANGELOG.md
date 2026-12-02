@@ -3,6 +3,10 @@
 > DeepGeminiProxy 的独立版本及继承的上游发布历史。返回项目主页请查看 [README_ZH.md](README_ZH.md) | [English Changelog](CHANGELOG_EN.md)。
 
 *   **版本演进**:
+    *   **v1.0.9 (2026-12-01)**:
+        -   桌面端账号列表和卡片新增 DeepWrite 的「D」按钮。一键切换本机 Antigravity CLI 账号，DeepWrite 下次启动 CLI 时生效。
+        -   账号页新增复制登录 JSON 操作，便于将账号导入其他工具。
+
     *   **v1.0.8 (2026-11-28)**:
         -   仪表盘新增「禁止查询限额」开关。开启后暂停反重力账号的手动刷新、后台配额查询和预热，并保留已缓存的配额。无头模式支持通过 `ABV_DISABLE_QUOTA_QUERY` 设置。
         -   DeepWrite 新增 `/deepwrite/v1` 网关入口，使用独立的会话标识，并支持按 Antigravity IDE 的报文格式发送请求。
