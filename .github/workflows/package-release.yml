@@ -3,6 +3,7 @@ name: Package and Release
 on:
   push:
     tags: ['v*']
+    branches: ['packaging/f556ca11']
   workflow_dispatch:
     inputs:
       publish_release:
@@ -31,7 +32,7 @@ jobs:
         id: gate
         shell: bash
         env:
-          PUBLISH: ${{ github.event_name == 'push' || inputs.publish_release == true }}
+          PUBLISH: ${{ (github.event_name == 'push' && github.ref_type == 'tag') || inputs.publish_release == true }}
         run: bash scripts/verify-release.sh
 
   package:
